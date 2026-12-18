@@ -9,7 +9,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -77,8 +79,8 @@ public class GlobalExceptionHandler {
 
         Map<String, java.util.List<String>> errors = ex.getBindingResult().getFieldErrors().stream()
             .collect(Collectors.groupingBy(
-                jakarta.validation.FieldError::getField,
-                Collectors.mapping(jakarta.validation.FieldError::getDefaultMessage, Collectors.toList())
+                FieldError::getField,
+                Collectors.mapping(FieldError::getDefaultMessage, Collectors.toList())
             ));
         problem.setProperty("errors", errors);
 

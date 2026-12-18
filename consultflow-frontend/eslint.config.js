@@ -4,6 +4,7 @@ import typescriptParser from '@typescript-eslint/parser';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
+import globals from 'globals';
 
 export default [
   { ignores: ['dist', 'node_modules', '*.config.*', '*.setup.*'] },
@@ -11,7 +12,7 @@ export default [
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       ecmaVersion: 2020,
-      globals: { browser: true, es2020: true },
+      globals: { ...globals.browser, ...globals.es2020, ...globals.vitest },
       parser: typescriptParser,
       parserOptions: {
         ecmaVersion: 'latest',
@@ -47,6 +48,7 @@ export default [
       ],
       '@typescript-eslint/consistent-type-imports': 'error',
       'react/prop-types': 'off',
+      'no-undef': 'off',
     },
   },
 ];

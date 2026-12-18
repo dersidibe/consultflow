@@ -1,9 +1,8 @@
 'use client';
 
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
-  Users,
   Building2,
   Briefcase,
   Target,
@@ -16,7 +15,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Menu,
-  X,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '@/app/providers/AuthProvider';
@@ -36,7 +34,6 @@ const navigation = [
 
 export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
-  const location = useLocation();
   const { user, logout } = useAuth();
 
   return (
@@ -67,9 +64,7 @@ export function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto p-4 space-y-1" aria-label="Main navigation">
-        {navigation.map((item) => {
-          const isActive = location.pathname === item.href || location.pathname.startsWith(item.href + '/');
-          return (
+        {navigation.map((item) => (
             <NavLink
               key={item.name}
               to={item.href}
@@ -87,8 +82,7 @@ export function Sidebar() {
               <item.icon className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
               {!collapsed && <span>{item.name}</span>}
             </NavLink>
-          );
-        })}
+          ))}
       </nav>
 
       {/* User Section */}

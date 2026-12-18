@@ -114,7 +114,12 @@ function useToast() {
     };
   }, [state]);
 
-  return { ...state, toast, dismiss: (toastId?: string) => dispatch({ type: 'DISMISS_TOAST', toastId }) };
+  return {
+    ...state,
+    toast,
+    dismiss: (toastId?: ToasterToast['id']) =>
+      dispatch(toastId ? { type: 'DISMISS_TOAST', toastId } : { type: 'DISMISS_TOAST' }),
+  };
 }
 
 export { useToast, toast };

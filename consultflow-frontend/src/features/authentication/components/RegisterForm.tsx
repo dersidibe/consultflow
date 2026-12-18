@@ -38,13 +38,10 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
   const {
     register: registerField,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
   });
-
-  const password = watch('password');
 
   const onSubmit = async (data: RegisterFormData) => {
     setIsLoading(true);

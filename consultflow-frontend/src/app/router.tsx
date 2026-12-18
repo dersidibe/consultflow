@@ -4,7 +4,6 @@ import { AuthLayout } from './layouts/AuthLayout';
 import { LoginPage } from '@/features/authentication/pages/LoginPage';
 import { RegisterPage } from '@/features/authentication/pages/RegisterPage';
 import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
-import { requireAuth } from './guards/requireAuth';
 
 export const router = createBrowserRouter([
   {

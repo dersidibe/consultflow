@@ -1,7 +1,8 @@
 import { RouterProvider } from 'react-router-dom';
+import type { createBrowserRouter } from 'react-router-dom';
 
 interface AppProps {
-  router: ReturnType<typeof import('react-router-dom').createBrowserRouter>;
+  router: ReturnType<typeof createBrowserRouter>;
 }
 
 export default function App({ router }: AppProps) {

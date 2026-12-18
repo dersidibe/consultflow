@@ -1,5 +1,6 @@
 package com.consultflow.shared.security.auth;
 
+import com.consultflow.shared.domain.valueobject.OrganizationId;
 import com.consultflow.shared.domain.valueobject.TenantId;
 import com.consultflow.shared.domain.valueobject.UserId;
 import io.jsonwebtoken.Claims;

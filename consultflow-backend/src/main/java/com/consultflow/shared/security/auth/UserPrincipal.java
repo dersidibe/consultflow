@@ -15,15 +15,60 @@ import java.util.List;
  * Contains the authenticated user's identity, tenant context, roles, and permissions.
  * Used by {@link JwtAuthenticationFilter} to populate the SecurityContext.
  */
-public record UserPrincipal(
-    UserId userId,
-    TenantId tenantId,
-    OrganizationId organizationId,
-    List<String> roles,
-    List<String> permissions,
-    Collection<? extends GrantedAuthority> authorities,
-    boolean isPlatformAdmin
-) implements UserDetails {
+public class UserPrincipal implements UserDetails {
+
+    private final UserId userId;
+    private final TenantId tenantId;
+    private final OrganizationId organizationId;
+    private final List<String> roles;
+    private final List<String> permissions;
+    private final Collection<? extends GrantedAuthority> authorities;
+    private final boolean isPlatformAdmin;
+
+    public UserPrincipal(UserId userId, TenantId tenantId, OrganizationId organizationId,
+                         List<String> roles, List<String> permissions,
+                         Collection<? extends GrantedAuthority> authorities, boolean isPlatformAdmin) {
+        this.userId = userId;
+        this.tenantId = tenantId;
+        this.organizationId = organizationId;
+        this.roles = roles;
+        this.permissions = permissions;
+        this.authorities = authorities;
+        this.isPlatformAdmin = isPlatformAdmin;
+    }
+
+    public UserId userId() {
+        return userId;
+    }
+
+    public TenantId tenantId() {
+        return tenantId;
+    }
+
+    public OrganizationId organizationId() {
+        return organizationId;
+    }
+
+    public List<String> roles() {
+        return roles;
+    }
+
+    public List<String> permissions() {
+        return permissions;
+    }
+
+    public Collection<? extends GrantedAuthority> authorities() {
+        return authorities;
+    }
+
+    public boolean isPlatformAdmin() {
+        return isPlatformAdmin;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return authorities;
+    }
 
     @Override
     public String getUsername() {

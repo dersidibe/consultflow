@@ -2,6 +2,8 @@ package com.consultflow.shared.tenant;
 
 import com.consultflow.shared.domain.valueobject.TenantId;
 
+import java.util.Objects;
+
 /**
  * Thread-local context holder for the current tenant.
  * <p>
