@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-check.1.2.xsd">
+    <!-- Suppress false positives for test dependencies -->
+    <suppress>
+        <notes>Test scope only - not in production</notes>
+        <packageUrl regex="true">pkg:maven/org.testcontainers/.*@test</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+    <suppress>
+        <notes>Test scope only - not in production</notes>
+        <packageUrl regex="true">pkg:maven/org.mockito/.*@test</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+    <suppress>
+        <notes>Test scope only - not in production</notes>
+        <packageUrl regex="true">pkg:maven/org.junit/.*@test</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+    <suppress>
+        <notes>Test scope only - not in production</notes>
+        <packageUrl regex="true">pkg:maven/org.assertj/.*@test</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+    <suppress>
+        <notes>ArchUnit test dependency</notes>
+        <packageUrl regex="true">pkg:maven/com.tngtech.archunit/.*@test</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+    <suppress>
+        <notes>Spring Boot test dependencies</notes>
+        <packageUrl regex="true">pkg:maven/org.springframework.boot/spring-boot-starter-test@test</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+    <suppress>
+        <notes>Spring Security test dependencies</notes>
+        <packageUrl regex="true">pkg:maven/org.springframework.security/spring-security-test@test</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+    <suppress>
+        <notes>Lombok provided scope</notes>
+        <packageUrl regex="true">pkg:maven/org.projectlombok/lombok@provided</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+    <suppress>
+        <notes>MapStruct processor</notes>
+        <packageUrl regex="true">pkg:maven/org.mapstruct/mapstruct-processor@provided</packageUrl>
+        <cpe>cpe:2.3:a:owasp:dependency-check:*:*:*:*:*:*:*:*</cpe>
+    </suppress>
+</suppressions>

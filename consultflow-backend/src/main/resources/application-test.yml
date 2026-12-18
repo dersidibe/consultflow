@@ -1,0 +1,50 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:16-alpine:///consultflow_test
+    username: test
+    password: test
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+logging:
+  level:
+    root: WARN
+    com.consultflow: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    org.flywaydb: WARN
+
+consultflow:
+  jwt:
+    secret: test-secret-key-for-testing-only-min-256-bits-test-secret-key-for-testing-only-min-256-bits
+    access-token-expiry: 900000
+    refresh-token-expiry: 604800000
+  cors:
+    allowed-origins: http://localhost:5173
+  storage:
+    minio:
+      endpoint: http://localhost:9000
+      access-key: minioadmin
+      secret-key: minioadmin
+      bucket: consultflow-test
+  frontend:
+    url: http://localhost:5173

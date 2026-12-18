@@ -1,0 +1,5 @@
+/*
+ * ConsultFlow - Enterprise SaaS Platform
+ * Copyright (c) 2024 ConsultFlow Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */

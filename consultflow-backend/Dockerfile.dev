@@ -1,0 +1,52 @@
+# Development Dockerfile for ConsultFlow Backend
+FROM maven:3.9-eclipse-temurin-21 AS builder
+
+WORKDIR /app
+
+# Copy pom.xml first for dependency caching
+COPY pom.xml .
+COPY checkstyle.xml .
+COPY checkstyle-header.txt .
+COPY dependency-check-suppressions.xml .
+
+# Download dependencies
+RUN mvn dependency:go-offline -B
+
+# Copy source code
+COPY src ./src
+
+# Build application (skip tests for faster dev builds)
+RUN mvn clean package -DskipTests -Dspotbugs.skip=true -Dcheckstyle.skip=true
+
+# Runtime stage
+FROM eclipse-temurin:21-jre-alpine
+
+WORKDIR /app
+
+# Install curl for health checks
+RUN apk add --no-cache curl
+
+# Create non-root user
+RUN addgroup -g 1000 -S consultflow && \
+    adduser -u 1000 -S consultflow -G consultflow
+
+# Copy built jar from builder stage
+COPY --from=builder /app/target/consultflow-backend-*.jar app.jar
+
+# Change ownership
+RUN chown -R consultflow:consultflow /app
+
+USER consultflow
+
+# Expose ports
+EXPOSE 8080 5005
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost:8080/actuator/health/liveness || exit 1
+
+# JVM options for containerized environment
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=75.0 -XX:+UseContainerSupport -XX:+UseG1GC"
+
+# Run with debug port
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005 -jar app.jar"]
