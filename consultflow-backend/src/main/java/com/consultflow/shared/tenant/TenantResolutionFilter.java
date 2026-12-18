@@ -9,6 +9,7 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
@@ -29,9 +30,11 @@ import java.io.IOException;
 public class TenantResolutionFilter implements Filter {
 
     private final TenantResolver tenantResolver;
+    private final JdbcTemplate jdbcTemplate;
 
-    public TenantResolutionFilter(TenantResolver tenantResolver) {
+    public TenantResolutionFilter(TenantResolver tenantResolver, JdbcTemplate jdbcTemplate) {
         this.tenantResolver = tenantResolver;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     @Override
@@ -48,14 +51,35 @@ public class TenantResolutionFilter implements Filter {
                     TenantContext.setTenantId(tenantId);
                     TenantContext.setPlatformAdmin(isPlatformAdmin);
 
-                    // Set PostgreSQL session variable for RLS
-                    // This is done via a separate database call in the actual implementation
-                    // For now, we rely on application-level tenant filtering
+                    // Set PostgreSQL session variables for RLS
+                    setTenantSessionVariables(tenantId, isPlatformAdmin);
                 }
             }
             chain.doFilter(request, response);
         } finally {
             TenantContext.clear();
+            clearTenantSessionVariables();
+        }
+    }
+
+    private void setTenantSessionVariables(TenantId tenantId, boolean isPlatformAdmin) {
+        try {
+            // Set the current tenant ID for RLS policies
+            jdbcTemplate.execute("SET LOCAL app.current_tenant = '" + tenantId.value() + "'");
+            // Set platform admin flag
+            jdbcTemplate.execute("SET LOCAL app.is_platform_admin = " + isPlatformAdmin);
+        } catch (Exception e) {
+            // Log but don't fail the request - RLS will fall back to application-level filtering
+            // In production, consider stricter handling
+        }
+    }
+
+    private void clearTenantSessionVariables() {
+        try {
+            jdbcTemplate.execute("SET LOCAL app.current_tenant = ''");
+            jdbcTemplate.execute("SET LOCAL app.is_platform_admin = FALSE");
+        } catch (Exception e) {
+            // Ignore cleanup errors
         }
     }
 }

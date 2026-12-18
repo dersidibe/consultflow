@@ -1,0 +1,12 @@
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/architecture/ArchitectureRulesTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/audit/CorrelationIdFilterTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/domain/exception/BusinessExceptionTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/domain/valueobject/CorrelationIdTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/domain/valueobject/OrganizationIdTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/domain/valueobject/TenantIdTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/domain/valueobject/UserIdTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/exception/GlobalExceptionHandlerTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/security/auth/JwtAuthenticationFilterTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/security/auth/JwtTokenProviderTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/tenant/TenantContextTest.java
+/workspace/app/consultflow-backend/src/test/java/com/consultflow/shared/tenant/TenantResolutionFilterIntegrationTest.java
