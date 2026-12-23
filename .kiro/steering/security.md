@@ -316,7 +316,7 @@ public class TenantResolutionFilter implements Filter {
 | Passwords | Argon2id/BCrypt | TLS 1.3 |
 | Refresh Tokens | Hashed (SHA-256) | TLS 1.3 + HttpOnly Cookie |
 | PII (Names, Emails) | Application-level encryption (future) | TLS 1.3 |
-| Documents | MinIO SSE-S3 / SSE-C | TLS 1.3 |
+| Documents | RustFS SSE-S3 / SSE-C | TLS 1.3 |
 | Database | Transparent (cloud managed) | TLS 1.3 |
 | Backups | Encrypted | N/A |
 
@@ -387,7 +387,7 @@ public class DocumentStorageService {
         authz.requirePermission(user.getId(), document.getId(), "DOCUMENT_DOWNLOAD");
         
         // Generate time-limited (15 min) signed URL
-        return minioClient.getPresignedObjectUrl(
+        return rustfsClient.getPresignedObjectUrl(
             GetPresignedObjectUrlArgs.builder()
                 .bucket(bucket)
                 .object(document.getStorageKey())

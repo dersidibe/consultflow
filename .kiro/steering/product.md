@@ -111,7 +111,7 @@ Enable consulting organizations to manage the complete lifecycle of their custom
 
 ### Module 14: Document Management
 - Categorized document library with versioning
-- Object storage abstraction (MinIO dev, S3-compatible prod)
+- Object storage abstraction (RustFS dev, S3-compatible prod)
 - Tenant-isolated access control
 
 ### Module 15: Notifications & Activity

@@ -49,10 +49,10 @@ The system shall connect to PostgreSQL with Flyway migrations applied automatica
 The system shall provide a complete local development stack via Docker Compose.
 
 **Acceptance Criteria:**
-- AC-F-05-01: `docker-compose.yml` with postgres, minio, mailpit, backend, frontend
+- AC-F-05-01: `docker-compose.yml` with postgres, rustfs, mailpit, backend, frontend
 - AC-F-05-02: Services accessible on documented ports
 - AC-F-05-03: Health checks for all services
-- AC-F-05-04: Persistent volumes for postgres and minio data
+- AC-F-05-04: Persistent volumes for postgres and rustfs data
 - AC-F-05-05: `.env.example` with all required environment variables
 
 ### REQ-F-06: Global Exception Handling
@@ -90,7 +90,7 @@ The system shall provide Kubernetes-ready health checks and metrics.
 
 **Acceptance Criteria:**
 - AC-F-09-01: Liveness probe at `/actuator/health/liveness`
-- AC-F-09-02: Readiness probe at `/actuator/health/readiness` (checks DB, MinIO)
+- AC-F-09-02: Readiness probe at `/actuator/health/readiness` (checks DB, RustFS)
 - AC-F-09-03: Micrometer Prometheus metrics at `/actuator/prometheus`
 - AC-F-09-04: JVM, HTTP, DB pool, cache metrics exposed
 - AC-F-09-05: Info endpoint with build version, git commit

@@ -81,7 +81,7 @@ Implement the complete project foundation following the exact sequence defined i
   - `consultflow-backend/src/main/resources/logback-test.xml`
 
 ### TASK-F-08: Create Docker Compose Stack
-- **Description**: Write docker-compose.yml with postgres, minio, mailpit, backend, frontend
+- **Description**: Write docker-compose.yml with postgres, rustfs, mailpit, backend, frontend
 - **Dependencies**: TASK-F-05, TASK-F-06
 - **Acceptance**: AC-F-05-01 to 05
 - **Verification**: `docker-compose up -d` → all services healthy, ports accessible
@@ -171,7 +171,7 @@ Implement the complete project foundation following the exact sequence defined i
   - `consultflow-backend/src/main/java/com/consultflow/shared/configuration/OpenApiConfig.java`
 
 ### TASK-F-18: Implement Actuator & Health Configuration
-- **Description**: Create ActuatorConfig with custom health indicators for DB, MinIO
+- **Description**: Create ActuatorConfig with custom health indicators for DB, RustFS
 - **Dependencies**: TASK-F-01
 - **Acceptance**: AC-F-09-01 to 05
 - **Verification**: `/actuator/health/liveness`, `/readiness` return correct status
@@ -327,11 +327,11 @@ Implement the complete project foundation following the exact sequence defined i
 - **Checklist**:
   - [ ] `docker-compose up -d` → all containers healthy
   - [ ] `curl http://localhost:8080/actuator/health` → UP
-  - [ ] `curl http://localhost:8080/actuator/health/readiness` → UP (db, minio)
+  - [ ] `curl http://localhost:8080/actuator/health/readiness` → UP (db, rustfs)
   - [ ] `curl http://localhost:8080/v3/api-docs` → valid JSON
   - [ ] `open http://localhost:8080/swagger-ui.html` → loads
   - [ ] `open http://localhost:5173` → loads frontend
-  - [ ] `curl http://localhost:9001` → MinIO console
+  - [ ] `curl http://localhost:9001` → RustFS console
   - [ ] `curl http://localhost:8025` → Mailpit UI
   - [ ] Logs show JSON with correlationId
   - [ ] Request to `/api/v1/test` (create test endpoint) returns 401 without token

@@ -240,7 +240,7 @@ git clone <repo>
 cd consultflow
 
 # Start infrastructure
-docker-compose -f docker-compose.yml up -d postgres minio mailpit
+docker-compose -f docker-compose.yml up -d postgres rustfs mailpit
 
 # Backend
 cd consultflow-backend
@@ -261,7 +261,7 @@ npm run dev
 | Backend API | http://localhost:8080/api/v1 |
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | Actuator Health | http://localhost:8080/actuator/health |
-| MinIO Console | http://localhost:9001 |
+| RustFS Console | http://localhost:9001 |
 | Mailpit UI | http://localhost:8025 |
 | PostgreSQL | localhost:5432 |
 
@@ -357,7 +357,7 @@ docker exec -it consultflow-postgres psql -U consultflow -d consultflow
 # View Flyway history
 docker exec -it consultflow-postgres psql -U consultflow -d consultflow -c "SELECT * FROM flyway_schema_history;"
 
-# MinIO files
+# RustFS files
 mc ls consultflow/
 
 # Check JVM

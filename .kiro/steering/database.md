@@ -1010,7 +1010,7 @@ CREATE TABLE documents (
     category VARCHAR(50) NOT NULL CHECK (category IN ('CONTRACT', 'REQUIREMENT', 'DIAGNOSTIC', 'GAP_ANALYSIS', 'PROJECT_PLAN', 'MIGRATION_PLAN', 'MEETING_MINUTES', 'DELIVERABLE', 'INVOICE', 'TECHNICAL_DOCUMENTATION', 'OTHER')),
     title VARCHAR(300) NOT NULL,
     description TEXT,
-    storage_key VARCHAR(500) NOT NULL,  -- MinIO/S3 object key
+    storage_key VARCHAR(500) NOT NULL,  -- RustFS/S3 object key
     storage_bucket VARCHAR(100) NOT NULL,
     content_type VARCHAR(100) NOT NULL,
     file_size BIGINT NOT NULL,

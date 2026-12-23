@@ -48,7 +48,7 @@
 | Mockito | 5.x | Mocking |
 | AssertJ | 3.24.x | Fluent assertions |
 | Spring Boot Test | 3.2.x | Integration testing |
-| Testcontainers | 1.19.x | PostgreSQL, MinIO, Mailpit containers |
+| Testcontainers | 1.19.x | PostgreSQL, RustFS, Mailpit containers |
 | Testcontainers Spring Boot | 1.19.x | Auto-configuration |
 | ArchUnit | 1.2.x | Architecture tests |
 | WireMock | 3.5.x | HTTP mocking (external APIs) |
@@ -140,7 +140,7 @@
 | Service | Image | Purpose |
 |---------|-------|---------|
 | postgres | postgres:16-alpine | Database |
-| minio | minio/minio:latest | S3-compatible object storage |
+| rustfs | rustfs/rustfs:latest | S3-compatible object storage |
 | mailpit | axllent/mailpit:latest | Email testing UI + SMTP |
 | backend | consultflow-backend:dev | Spring Boot app |
 | frontend | consultflow-frontend:dev | Vite dev server / Nginx |
@@ -263,10 +263,10 @@ POSTGRES_PASSWORD=changeme
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
 
-# MinIO
-MINIO_ROOT_USER=minioadmin
-MINIO_ROOT_PASSWORD=minioadmin
-MINIO_ENDPOINT=http://localhost:9000
+# RustFS
+RUSTFS_ROOT_USER=rustfsadmin
+RUSTFS_ROOT_PASSWORD=rustfsadmin
+RUSTFS_ENDPOINT=http://localhost:9000
 
 # Mailpit
 MAILPIT_HOST=localhost
@@ -290,11 +290,11 @@ SPRING_DATASOURCE_URL=jdbc:postgresql://${DB_HOST}:5432/${DB_NAME}
 SPRING_DATASOURCE_USERNAME=${DB_USER}
 SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
 
-# MinIO / S3
-MINIO_ENDPOINT=https://${S3_ENDPOINT}
-MINIO_ACCESS_KEY=${S3_ACCESS_KEY}
-MINIO_SECRET_KEY=${S3_SECRET_KEY}
-MINIO_BUCKET=${S3_BUCKET}
+# RustFS / S3
+RUSTFS_ENDPOINT=https://${S3_ENDPOINT}
+RUSTFS_ACCESS_KEY=${S3_ACCESS_KEY}
+RUSTFS_SECRET_KEY=${S3_SECRET_KEY}
+RUSTFS_BUCKET=${S3_BUCKET}
 
 # Email (SMTP)
 SPRING_MAIL_HOST=${SMTP_HOST}

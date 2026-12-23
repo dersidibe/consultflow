@@ -10,7 +10,7 @@ ConsultFlow is a multi-tenant SaaS platform designed for consulting firms, ERP i
 
 - **Backend**: Java 21, Spring Boot 3.2, PostgreSQL 16, Maven
 - **Frontend**: React 18, TypeScript 5.3, Vite 5, Tailwind CSS, TanStack Query
-- **Infrastructure**: Docker Compose, MinIO (S3-compatible), Mailpit (email testing)
+- **Infrastructure**: Docker Compose, RustFS (S3-compatible), Mailpit (email testing)
 - **Architecture Style**: Modular Monolith with DDD, Clean Architecture, Hexagonal Architecture
 
 ## Quick Start
@@ -43,7 +43,7 @@ docker-compose ps
 | Backend API | http://localhost:8080/api/v1 |
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | API Docs | http://localhost:8080/v3/api-docs |
-| MinIO Console | http://localhost:9001 (minioadmin/minioadmin) |
+| RustFS Console | http://localhost:9001 (rustfsadmin/rustfsadmin) |
 | Mailpit UI | http://localhost:8025 |
 | PostgreSQL | localhost:5432 (consultflow/consultflow) |
 
@@ -178,10 +178,10 @@ JWT_SECRET=your-256-bit-secret-key
 JWT_ACCESS_TOKEN_EXPIRY=900000
 JWT_REFRESH_TOKEN_EXPIRY=604800000
 
-# MinIO
-MINIO_ENDPOINT=http://localhost:9000
-MINIO_ACCESS_KEY=minioadmin
-MINIO_SECRET_KEY=minioadmin
+# RustFS
+RUSTFS_ENDPOINT=http://localhost:9000
+RUSTFS_ACCESS_KEY=rustfsadmin
+RUSTFS_SECRET_KEY=rustfsadmin
 
 # Frontend
 VITE_API_BASE_URL=http://localhost:8080/api/v1

@@ -13,7 +13,7 @@ import java.sql.Connection;
 /**
  * Spring Boot Actuator configuration for health checks and info endpoints.
  * <p>
- * Provides custom health indicators for database and MinIO connectivity,
+ * Provides custom health indicators for database and RustFS connectivity,
  * and adds build/git information to the info endpoint.
  */
 @Configuration

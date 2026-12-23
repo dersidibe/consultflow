@@ -958,11 +958,11 @@ consultflow:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
   storage:
-    minio:
-      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
-      access-key: ${MINIO_ACCESS_KEY:minioadmin}
-      secret-key: ${MINIO_SECRET_KEY:minioadmin}
-      bucket: ${MINIO_BUCKET:consultflow}
+    rustfs:
+      endpoint: ${RUSTFS_ENDPOINT:http://localhost:9000}
+      access-key: ${RUSTFS_ACCESS_KEY:rustfsadmin}
+      secret-key: ${RUSTFS_SECRET_KEY:rustfsadmin}
+      bucket: ${RUSTFS_BUCKET:consultflow}
   frontend:
     url: ${FRONTEND_URL:http://localhost:5173}
 ```
@@ -1028,20 +1028,20 @@ services:
       timeout: 5s
       retries: 5
 
-  minio:
-    image: minio/minio:latest
-    container_name: consultflow-minio
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: consultflow-rustfs
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin
+      RUSTFS_ROOT_USER: rustfsadmin
+      RUSTFS_ROOT_PASSWORD: rustfsadmin
     ports:
       - "9000:9000"
       - "9001:9001"
     volumes:
-      - minio_data:/data
+      - rustfs_data:/data
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      test: ["CMD", "curl", "-f", "http://localhost:9000/healthz"]
       interval: 30s
       timeout: 20s
       retries: 3
@@ -1068,9 +1068,9 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/consultflow
       SPRING_DATASOURCE_USERNAME: consultflow
       SPRING_DATASOURCE_PASSWORD: consultflow
-      MINIO_ENDPOINT: http://minio:9000
-      MINIO_ACCESS_KEY: minioadmin
-      MINIO_SECRET_KEY: minioadmin
+      RUSTFS_ENDPOINT: http://rustfs:9000
+      RUSTFS_ACCESS_KEY: rustfsadmin
+      RUSTFS_SECRET_KEY: rustfsadmin
       MAIL_HOST: mailpit
       MAIL_PORT: 1025
       JWT_SECRET: dev-secret-change-in-production-min-256-bits
@@ -1080,7 +1080,7 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      minio:
+      rustfs:
         condition: service_healthy
       mailpit:
         condition: service_healthy
@@ -1107,7 +1107,7 @@ services:
 
 volumes:
   postgres_data:
-  minio_data:
+  rustfs_data:
   maven_cache:
 ```
 
@@ -1149,7 +1149,7 @@ GET /actuator/health/liveness
 Response: 200 OK { "status": "UP" }
 
 GET /actuator/health/readiness
-Response: 200 OK { "status": "UP", "components": { "db": "UP", "minio": "UP" } }
+Response: 200 OK { "status": "UP", "components": { "db": "UP", "rustfs": "UP" } }
 ```
 
 ### 5.2 OpenAPI
@@ -1193,7 +1193,7 @@ GET /swagger-ui.html
 
 1. **Logs**: JSON format with correlationId, level, timestamp, logger, message
 2. **Metrics**: JVM, HTTP server requests, DB pool, cache, custom business metrics
-3. **Health**: Liveness (process alive), Readiness (DB + MinIO reachable)
+3. **Health**: Liveness (process alive), Readiness (DB + RustFS reachable)
 4. **Tracing**: OpenTelemetry ready (correlation ID propagation)
 
 ---

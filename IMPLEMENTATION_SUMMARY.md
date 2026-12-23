@@ -64,7 +64,7 @@ src/main/java/com/consultflow/
 
 #### Docker
 - `Dockerfile.dev` - Multi-stage build with debug port
-- `docker-compose.yml` - Full stack (PostgreSQL, MinIO, Mailpit, Backend, Frontend)
+- `docker-compose.yml` - Full stack (PostgreSQL, RustFS, Mailpit, Backend, Frontend)
 
 ### 4. Frontend Implementation (`consultflow-frontend/`)
 

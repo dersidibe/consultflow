@@ -188,7 +188,7 @@ HTTP Request
 ### Health
 - Liveness: `/actuator/health/liveness`
 - Readiness: `/actuator/health/readiness`
-- DB, MinIO, Mail connectivity checks
+- DB, RustFS, Mail connectivity checks
 
 ### Tracing
 - Micrometer Tracing + OpenTelemetry ready
@@ -263,7 +263,7 @@ consultflow-frontend/
 
 ### Phase 1: MVP (Modular Monolith)
 - All modules in single deployable
-- Shared PostgreSQL, MinIO
+- Shared PostgreSQL, RustFS
 - No Redis (add when needed for caching/jobs)
 
 ### Phase 2: Strategic Extraction
