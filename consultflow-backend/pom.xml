@@ -43,7 +43,7 @@
         <checkstyle.maven.plugin.version>3.3.1</checkstyle.maven.plugin.version>
         <dependency.check.maven.plugin.version>9.0.9</dependency.check.maven.plugin.version>
         <mapstruct.maven.plugin.version>1.5.5.Final</mapstruct.maven.plugin.version>
-        <flyway.maven.plugin.version>10.15.1</flyway.maven.plugin.version>
+        <flyway.maven.plugin.version>10.15.0</flyway.maven.plugin.version>
     </properties>
 
     <dependencyManagement>

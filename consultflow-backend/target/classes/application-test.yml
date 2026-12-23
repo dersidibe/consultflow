@@ -41,10 +41,10 @@ consultflow:
   cors:
     allowed-origins: http://localhost:5173
   storage:
-    minio:
+    rustfs:
       endpoint: http://localhost:9000
-      access-key: minioadmin
-      secret-key: minioadmin
+      access-key: rustfsadmin
+      secret-key: rustfsadmin
       bucket: consultflow-test
   frontend:
     url: http://localhost:5173
