@@ -1040,11 +1040,6 @@ services:
       - "9001:9001"
     volumes:
       - rustfs_data:/data
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/healthz"]
-      interval: 30s
-      timeout: 20s
-      retries: 3
 
   mailpit:
     image: axllent/mailpit:latest
@@ -1052,11 +1047,6 @@ services:
     ports:
       - "1025:1025"
       - "8025:8025"
-    healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8025"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
 
   backend:
     build:
@@ -1081,9 +1071,9 @@ services:
       postgres:
         condition: service_healthy
       rustfs:
-        condition: service_healthy
+        condition: service_started
       mailpit:
-        condition: service_healthy
+        condition: service_started
     volumes:
       - ./consultflow-backend:/app
       - maven_cache:/root/.m2
